@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electricity Bill Calculator – Java Mini-Project (1BCS302)</title>
+<meta name="claude:search" content="Project website for the VTU 3rd semester CSE Object Oriented Programming With Java mini-project, Electricity Bill Calculator. It has a working slab-tariff bill calculator for domestic and commercial consumers, a session bill history, tariff tables, the OOP concepts used and the team details. Clean dark and light themed page.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#14213d;--mut:#5b6678;--line:#dfe5ee;--pri:#f59e0b;--pri2:#1d4ed8;--ok:#047857;--err:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1320;--card:#161f31;--ink:#e8edf6;--mut:#9aa7bd;--line:#273248;--pri:#fbbf24;--pri2:#7aa2ff;--ok:#34d399;--err:#f87171}}
+:root[data-theme="dark"]{--bg:#0d1320;--card:#161f31;--ink:#e8edf6;--mut:#9aa7bd;--line:#273248;--pri:#fbbf24;--pri2:#7aa2ff;--ok:#34d399;--err:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#0f2a5c,#1d4ed8 60%,#f59e0b);color:#fff;padding:46px 0 40px}
+header small{opacity:.85;letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:.3em 0 .2em;line-height:1.2}
+header p{max-width:620px;margin:0;opacity:.92}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 12px;color:var(--ink);text-decoration:none;font-size:.92rem;white-space:nowrap}
+nav a:hover{color:var(--pri2)}
+section{padding:34px 0 6px}
+h2{font-size:1.5rem;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+input,select,button{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{background:var(--pri2);color:#fff;border:0;font-weight:600;cursor:pointer;margin-top:16px}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:8px}
+.err{color:var(--err);font-weight:600;min-height:1.4em;margin:10px 0 0}
+.bill{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}
+.bill .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.bill .tot{border-top:2px dashed var(--line);margin-top:8px;padding-top:8px;font-weight:700;font-size:1.05rem;color:var(--ok)}
+.bill hr{border:0;border-top:1px dashed var(--line);margin:8px 0}
+.ph{color:var(--mut);text-align:center;padding:30px 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right}
+.tag{display:inline-block;background:color-mix(in srgb,var(--pri2) 14%,transparent);color:var(--pri2);border-radius:999px;padding:2px 10px;font-size:.78rem;margin:2px 4px 2px 0}
+pre{background:#0b1220;color:#e5ecf8;border-radius:12px;padding:16px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:0}
+.team{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.team b{display:block}.team span{color:var(--mut);font-size:.9rem}
+footer{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>VTU · 3RD SEMESTER · B.E. CSE · OOP WITH JAVA (1BCS302)</small>
+<h1>⚡ Electricity Bill Calculator</h1>
+<p>A Java mini-project that turns meter readings into an itemised bill using slab (telescopic) tariffs, built to show encapsulation, abstraction, inheritance, polymorphism and exception handling.</p>
+</div></header>
+<nav><div class="wrap"><a href="#calc">Calculator</a><a href="#tariff">Tariff</a><a href="#oop">OOP concepts</a><a href="#design">Class design</a><a href="#code">Code</a><a href="#team">Team</a></div></nav>
+
+<main class="wrap">
+<section id="calc">
+<h2>Try the calculator</h2>
+<p class="sub">Same logic as the Java program: slab-wise rates + fixed charge + 6% tax on the energy charge.</p>
+<div class="grid">
+<div class="card">
+<label for="cat">Customer category</label>
+<select id="cat"><option value="dom">Domestic (LT-1)</option><option value="com">Commercial (LT-2)</option></select>
+<label for="nm">Customer name</label>
+<input id="nm" placeholder="e.g. Rahul Sharma" autocomplete="off">
+<label for="pv">Previous meter reading</label>
+<input id="pv" type="number" inputmode="numeric" step="1" placeholder="1200">
+<label for="cv">Current meter reading</label>
+<input id="cv" type="number" inputmode="numeric" step="1" placeholder="1385">
+<div class="err" id="err" role="alert"></div>
+<button id="go">Generate bill</button>
+<button class="alt" id="ex">Fill example (1200 → 1385)</button>
+</div>
+<div class="card bill" id="out"><div class="ph">Your itemised bill will appear here.</div></div>
+</div>
+</section>
+
+<section id="history">
+<h2>Session bills</h2>
+<p class="sub">Menu option 3 in the Java app. Stored in memory only, so it clears on refresh.</p>
+<div class="card tw"><table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th class="n">Units</th><th class="n">Bill (Rs.)</th></tr></thead><tbody id="hb"><tr><td colspan="5" class="ph">No bills generated in this session.</td></tr></tbody></table>
+<p style="margin:12px 0 0;font-weight:700">Total collection: Rs. <span id="gt">0.00</span></p></div>
+</section>
+
+<section id="tariff">
+<h2>Tariff used</h2>
+<p class="sub">Illustrative rates chosen to demonstrate slab calculation, not an official supply company tariff.</p>
+<div class="card tw"><table><thead><tr><th>Category</th><th>Slab (units)</th><th class="n">Rate (Rs./unit)</th><th class="n">Fixed (Rs.)</th></tr></thead><tbody>
+<tr><td>Domestic</td><td>First 100</td><td class="n">4.10</td><td class="n">110.00</td></tr>
+<tr><td></td><td>101 – 200</td><td class="n">5.55</td><td></td></tr>
+<tr><td></td><td>201 – 300</td><td class="n">7.10</td><td></td></tr>
+<tr><td></td><td>Above 300</td><td class="n">8.15</td><td></td></tr>
+<tr><td>Commercial</td><td>First 100</td><td class="n">7.25</td><td class="n">250.00</td></tr>
+<tr><td></td><td>101 – 300</td><td class="n">8.50</td><td></td></tr>
+<tr><td></td><td>Above 300</td><td class="n">9.75</td><td></td></tr></tbody></table>
+<p style="margin:12px 0 0;color:var(--mut)">Total = Energy charge + Fixed charge + 6% × Energy charge. Tax is not applied to the fixed charge.</p></div>
+</section>
+
+<section id="oop">
+<h2>OOP concepts demonstrated</h2>
+<p class="sub">Where each concept appears in the Java code.</p>
+<div class="card tw"><table><tbody>
+<tr><td><b>Class &amp; object</b></td><td>Customer, DomesticCustomer, CommercialCustomer</td></tr>
+<tr><td><b>Encapsulation</b></td><td>Private fields with getters; private tariff arrays</td></tr>
+<tr><td><b>Abstraction</b></td><td>Abstract class Customer with getCategory(), getFixedCharge(), energyCharge()</td></tr>
+<tr><td><b>Interface</b></td><td>Billable declares calculateBill()</td></tr>
+<tr><td><b>Inheritance</b></td><td>Domestic and Commercial extend Customer</td></tr>
+<tr><td><b>Polymorphism</b></td><td>List&lt;Customer&gt; calls overridden methods at run time</td></tr>
+<tr><td><b>Static &amp; constructors</b></td><td>Static counter gives unique IDs from 1001; constructor validates readings</td></tr>
+<tr><td><b>Exceptions</b></td><td>InvalidReadingException, InputMismatchException handling</td></tr>
+<tr><td><b>Collections</b></td><td>ArrayList for bill history and slab breakdown</td></tr></tbody></table></div>
+</section>
+
+<section id="design">
+<h2>Class design</h2>
+<p class="sub">Common logic is written once in the parent; each subclass supplies only its tariff (template method idea).</p>
+<div class="card">
+<svg viewBox="0 0 600 250" style="width:100%;height:auto" role="img" aria-label="Class diagram: Billable interface, abstract Customer, DomesticCustomer, CommercialCustomer">
+<g font-family="system-ui,sans-serif" font-size="13" fill="currentColor" stroke="currentColor" stroke-width="1.2">
+<rect x="20" y="10" width="170" height="52" rx="8" fill="none"/><text x="105" y="32" text-anchor="middle" stroke="none" font-weight="700">«interface» Billable</text><text x="105" y="50" text-anchor="middle" stroke="none">calculateBill()</text>
+<rect x="250" y="10" width="330" height="86" rx="8" fill="none"/><text x="415" y="32" text-anchor="middle" stroke="none" font-weight="700" font-style="italic">Customer (abstract)</text><text x="415" y="52" text-anchor="middle" stroke="none">calculateBill(), printBill(), slabAmount()</text><text x="415" y="72" text-anchor="middle" stroke="none">getCategory(), getFixedCharge(), energyCharge()</text>
+<line x1="190" y1="36" x2="250" y2="36" stroke-dasharray="5 4"/><text x="220" y="28" text-anchor="middle" stroke="none" font-size="11">implements</text>
+<line x1="415" y1="96" x2="415" y2="140"/><line x1="170" y1="140" x2="430" y2="140"/><line x1="170" y1="140" x2="170" y2="158"/><line x1="430" y1="140" x2="430" y2="158"/>
+<rect x="40" y="158" width="260" height="70" rx="8" fill="none"/><text x="170" y="182" text-anchor="middle" stroke="none" font-weight="700">DomesticCustomer</text><text x="170" y="202" text-anchor="middle" stroke="none">slabs 100/100/100, fixed Rs. 110</text><text x="170" y="219" text-anchor="middle" stroke="none">4.10, 5.55, 7.10, 8.15</text>
+<rect x="320" y="158" width="250" height="70" rx="8" fill="none"/><text x="445" y="182" text-anchor="middle" stroke="none" font-weight="700">CommercialCustomer</text><text x="445" y="202" text-anchor="middle" stroke="none">slabs 100/200, fixed Rs. 250</text><text x="445" y="219" text-anchor="middle" stroke="none">7.25, 8.50, 9.75</text>
+</g></svg>
+</div>
+</section>
+
+<section id="code">
+<h2>Core of the Java code</h2>
+<p class="sub">The slab method that all categories share.</p>
+<pre>protected double slabAmount(int units, int[] widths, double[] rates) {
+    double total = 0;
+    int remaining = units;
+    for (int i = 0; i &lt; rates.length &amp;&amp; remaining &gt; 0; i++) {
+        int inSlab = (i &lt; widths.length)
+            ? Math.min(remaining, widths[i]) : remaining;
+        total += inSlab * rates[i];
+        remaining -= inSlab;
+    }
+    return total;
+}
+
+public double calculateBill() {          // template method
+    double energy = energyCharge();
+    return energy + getFixedCharge() + energy * TAX_RATE;
+}</pre>
+<p style="margin:12px 0 0"><span class="tag">JDK 17+</span><span class="tag">Console app</span><span class="tag">Scanner</span><span class="tag">ArrayList</span><span class="tag">Custom exception</span></p>
+</section>
+
+<section id="team">
+<h2>Project team</h2>
+<p class="sub">Department of Computer Science &amp; Engineering, HKBK College of Engineering, Bengaluru · 2026–27</p>
+<div class="team">
+<div class="card"><b>Mohammed Akheel</b><span>USN: 1HK25CS180</span></div>
+<div class="card"><b>Makakmayum Mujibur Rahman</b><span>USN: 1HK25CS162</span></div>
+<div class="card"><b>Mohammed Amaan Madni</b><span>USN: 1HK25CS182</span></div>
+<div class="card"><b>Prof. Juliet Jhony</b><span>Guide, Assistant Professor, CSE</span></div>
+<div class="card"><b>Dr. Smitha Kurian</b><span>Head of Department, CSE</span></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Object Oriented Programming With Java Mini-Project (1BCS302) · Visvesvaraya Technological University, Belagavi</div></footer>
+
+<script>
+var T={dom:{n:"Domestic (LT-1)",w:[100,100,100],r:[4.10,5.55,7.10,8.15],f:110},com:{n:"Commercial (LT-2)",w:[100,200],r:[7.25,8.50,9.75],f:250}};
+var TAX=0.06,counter=1000,hist=[];
+function $(i){return document.getElementById(i)}
+function m(x){return x.toFixed(2)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function slabs(u,t){var rem=u,tot=0,lines=[];for(var i=0;i<t.r.length&&rem>0;i++){var s=i<t.w.length?Math.min(rem,t.w[i]):rem,a=s*t.r[i];lines.push([s,t.r[i],a]);tot+=a;rem-=s}return{tot:tot,lines:lines}}
+function show(e){$("err").textContent=e}
+$("ex").onclick=function(){$("cat").value="dom";$("nm").value="Rahul Sharma";$("pv").value=1200;$("cv").value=1385;show("")};
+$("go").onclick=function(){
+  show("");
+  var name=$("nm").value.trim(),pv=$("pv").value,cv=$("cv").value;
+  if(pv===""||cv===""||!/^-?\d+$/.test(pv)||!/^-?\d+$/.test(cv)){show("Invalid input! Please enter whole numbers.");return}
+  pv=parseInt(pv,10);cv=parseInt(cv,10);
+  if(pv<0||cv<0){show("Meter readings cannot be negative.");return}
+  if(cv<pv){show("Current reading ("+cv+") is less than previous reading ("+pv+").");return}
+  if(!name)name="Customer";
+  var t=T[$("cat").value],u=cv-pv,s=slabs(u,t),tax=s.tot*TAX,total=s.tot+t.f+tax,id=++counter;
+  hist.push({id:id,name:name,cat:t.n,u:u,b:total});
+  var h='<div class="row"><b>ELECTRICITY BILL</b><span>ID '+id+'</span></div><hr>'
+   +'<div class="row"><span>Name</span><span>'+esc(name)+'</span></div>'
+   +'<div class="row"><span>Category</span><span>'+t.n+'</span></div>'
+   +'<div class="row"><span>Units used</span><span>'+u+' ('+pv+' → '+cv+')</span></div><hr>';
+  s.lines.forEach(function(l){h+='<div class="row"><span>'+l[0]+' units × '+m(l[1])+'</span><span>Rs. '+m(l[2])+'</span></div>'});
+  if(!s.lines.length)h+='<div class="row"><span>No units consumed</span><span>Rs. 0.00</span></div>';
+  h+='<hr><div class="row"><span>Energy charge</span><span>Rs. '+m(s.tot)+'</span></div>'
+   +'<div class="row"><span>Fixed charge</span><span>Rs. '+m(t.f)+'</span></div>'
+   +'<div class="row"><span>Tax (6%)</span><span>Rs. '+m(tax)+'</span></div>'
+   +'<div class="row tot"><span>TOTAL PAYABLE</span><span>Rs. '+m(total)+'</span></div>';
+  $("out").innerHTML=h;
+  var rows="",g=0;
+  hist.forEach(function(b){g+=b.b;rows+='<tr><td>'+b.id+'</td><td>'+esc(b.name)+'</td><td>'+b.cat+'</td><td class="n">'+b.u+'</td><td class="n">'+m(b.b)+'</td></tr>'});
+  $("hb").innerHTML=rows;$("gt").textContent=m(g);
+};
+</script>
+</body>
+</html>
